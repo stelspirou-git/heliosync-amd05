@@ -78,3 +78,11 @@ def phasing_period(aI, iI, aC, iC):
     d = np.abs(u_rate(aI, iI) - u_rate(aC, iC))
     with np.errstate(divide="ignore"):
         return np.where(d > 0, 2 * np.pi / d, np.inf)
+
+def rate_match_inclination(aI, aC, iC_deg):
+    """Infrastructure inclination (deg) whose secular node rate equals the customer's:
+    cos iI = cos iC (aI/aC)^3.5 (circular orbits). NaN where no such inclination exists."""
+    c = np.cos(np.radians(iC_deg)) * (np.asarray(aI, float) / np.asarray(aC, float)) ** 3.5
+    out = np.degrees(np.arccos(np.clip(c, -1, 1)))
+    return np.where(np.abs(c) <= 1, out, np.nan)
+    
