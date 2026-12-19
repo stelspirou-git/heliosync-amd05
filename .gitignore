@@ -1,0 +1,10 @@
+# Python's compiled caches
+__pycache__/
+*.pyc
+
+# Python environments (yours lives outside the project, but VS Code may create one here)
+.venv*/
+venv*/
+
+# Personal editor settings (contains a path on your computer)
+.vscode/

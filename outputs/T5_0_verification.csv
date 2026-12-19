@@ -1,0 +1,8 @@
+test,check,criterion,result,passed
+V1,"Two-body energy conservation, 30 days",relative error < 1e-10,1.1e-09 at rtol 1e-10; 8.2e-12 at rtol 1e-12,only at rtol 1e-12
+V2,"Numerical node rate vs Eq. 4.7 (1,000 km, 53 deg, 30 days)",< 1%,0.37%,yes
+V3,Sun-synchronous at 98 deg (653.5 km),0.9856 deg/day,0.44% off,yes
+V4,Drag lifetime vs Eq. 4.23 (400 and 500 km start),within 20%,-9.0% and -6.7%,yes
+V5,"0 and 180 deg: Cartesian vs equinoctial, 30 days",< 100 m,0.20 m and 0.20 m,yes
+V6,"Frozen orbit, 1 year (1,000 km, 90 deg), mean-element start",e and omega bounded,"e within 0.3% of e_f, omega within 0.10 deg",yes
+V7,"Line-of-sight logic vs brute force, 20,000 random pairs",agreement,100.00% agreement,yes
