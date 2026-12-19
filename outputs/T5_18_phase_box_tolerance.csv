@@ -1,0 +1,11 @@
+constellation,phase_box_deg,worst_availability,longest_gap_s,meets
+RC-1,0.5,1.0,0.0,True
+RC-1,1.0,1.0,0.0,True
+RC-1,2.0,1.0,0.0,True
+RC-1,5.0,0.9996527777777777,30.0,True
+RC-1,10.0,0.9972222222222222,150.0,True
+RC-2,0.5,1.0,0.0,True
+RC-2,1.0,1.0,0.0,True
+RC-2,2.0,1.0,0.0,True
+RC-2,5.0,0.9996527777777777,30.0,True
+RC-2,10.0,0.996875,180.0,True

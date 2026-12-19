@@ -1,0 +1,53 @@
+constellation,error,size_3sigma,unit,seed,first_fail_day
+RC-1,semi-major axis,0.003,km,0,inf
+RC-1,semi-major axis,0.003,km,1,inf
+RC-1,semi-major axis,0.01,km,0,2560.0
+RC-1,semi-major axis,0.01,km,1,5479.0
+RC-1,semi-major axis,0.03,km,0,1280.0
+RC-1,semi-major axis,0.03,km,1,1280.0
+RC-1,semi-major axis,0.1,km,0,320.0
+RC-1,semi-major axis,0.1,km,1,640.0
+RC-1,semi-major axis,0.3,km,0,160.0
+RC-1,semi-major axis,0.3,km,1,160.0
+RC-1,semi-major axis,1.0,km,0,40.0
+RC-1,semi-major axis,1.0,km,1,80.0
+RC-1,node,0.01,deg,0,inf
+RC-1,node,0.01,deg,1,inf
+RC-1,node,0.03,deg,0,inf
+RC-1,node,0.03,deg,1,inf
+RC-1,node,0.1,deg,0,inf
+RC-1,node,0.1,deg,1,inf
+RC-1,node,0.15,deg,0,inf
+RC-1,node,0.15,deg,1,inf
+RC-1,inclination,0.001,deg,0,inf
+RC-1,inclination,0.001,deg,1,inf
+RC-1,inclination,0.003,deg,0,inf
+RC-1,inclination,0.003,deg,1,inf
+RC-1,inclination,0.01,deg,0,inf
+RC-1,inclination,0.01,deg,1,inf
+RC-2,semi-major axis,0.003,km,0,inf
+RC-2,semi-major axis,0.003,km,1,inf
+RC-2,semi-major axis,0.01,km,0,5479.0
+RC-2,semi-major axis,0.01,km,1,2560.0
+RC-2,semi-major axis,0.03,km,0,1280.0
+RC-2,semi-major axis,0.03,km,1,1280.0
+RC-2,semi-major axis,0.1,km,0,320.0
+RC-2,semi-major axis,0.1,km,1,320.0
+RC-2,semi-major axis,0.3,km,0,160.0
+RC-2,semi-major axis,0.3,km,1,80.0
+RC-2,semi-major axis,1.0,km,0,40.0
+RC-2,semi-major axis,1.0,km,1,40.0
+RC-2,node,0.01,deg,0,inf
+RC-2,node,0.01,deg,1,inf
+RC-2,node,0.03,deg,0,inf
+RC-2,node,0.03,deg,1,inf
+RC-2,node,0.1,deg,0,inf
+RC-2,node,0.1,deg,1,inf
+RC-2,node,0.15,deg,0,inf
+RC-2,node,0.15,deg,1,inf
+RC-2,inclination,0.001,deg,0,inf
+RC-2,inclination,0.001,deg,1,inf
+RC-2,inclination,0.003,deg,0,inf
+RC-2,inclination,0.003,deg,1,inf
+RC-2,inclination,0.01,deg,0,5479.0
+RC-2,inclination,0.01,deg,1,inf

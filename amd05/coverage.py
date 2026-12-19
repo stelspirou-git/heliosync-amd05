@@ -1,4 +1,6 @@
 # Walker constellations and line-of-sight coverage of customer orbits (Section 4.5).
+import json
+from pathlib import Path
 import numpy as np
 from .constants import RE, DAY, CUST_ALT, INCS
 from .geometry import los, gaps
@@ -100,4 +102,11 @@ def window_stats(const, cust, t0, window=WINDOW):
     dt = window[1] - window[0]
     longest = np.array([(gaps(v, dt)[0].max() if (~v).any() else 0.0) for v in vis])
     return avail, longest
-    
+
+def reference_constellation(name, sizes_file):
+    """RC-1 (polar Walker star) or RC-2 (53 deg Walker delta) at 1,000 km, as sized in Step 11
+    and saved in sizes_file. Returns (satellites without rates, inclination in deg)."""
+    sizes = json.loads(Path(sizes_file).read_text())
+    inc, star = {"RC-1": (90, True), "RC-2": (53, False)}[name]
+    c = sizes[name]
+    return walker(c["T"], c["P"], c["F"], inc, RE + 1000.0, star=star), inc
