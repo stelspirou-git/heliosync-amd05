@@ -1,7 +1,7 @@
 # Walker constellations and line-of-sight coverage of customer orbits (Section 4.5).
 import numpy as np
-from .constants import RE, CUST_ALT, INCS
-from .geometry import los
+from .constants import RE, DAY, CUST_ALT, INCS
+from .geometry import los, gaps
 from .secular import node_rate, u_rate
 
 
@@ -89,5 +89,15 @@ def customer_set(n_raan):
                 u.append(np.radians(37.0 * k))
     return with_rates(dict(a=np.array(a), i=np.array(i), O0=np.array(O), u0=np.array(u)))
 
+WINDOW = np.arange(0, DAY, 30.0)                   # one day at 30 s steps
 
+
+def window_stats(const, cust, t0, window=WINDOW):
+    """Coverage of every customer in one window starting at t0 (s after the epoch):
+    share of the window in view, and longest gap (s). Constellation and customers both drift from the epoch."""
+    vis = visible(const, cust, t0 + window)
+    avail = vis.mean(axis=1)
+    dt = window[1] - window[0]
+    longest = np.array([(gaps(v, dt)[0].max() if (~v).any() else 0.0) for v in vis])
+    return avail, longest
     
