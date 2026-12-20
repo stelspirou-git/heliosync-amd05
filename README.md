@@ -8,7 +8,7 @@ Epoch 1 Jan 2027 00:00 UTC. Units inside the code: km, s, rad.
 
 ## Setup
 
-Python 3.12 or newer.
+Python 3.12 or newer, 64-bit.
 
 ```
 python -m venv venv
@@ -20,13 +20,13 @@ pip install -r requirements.txt
 
 - `amd05/`: the model, written once and used by every script
   - `constants.py`: physical constants and the Section 3 assumptions (A1-A10)
-  - `secular.py`: secular J2 rates, frozen eccentricity, sun-synchronous inclination, plane angle, T_syn, T_ph
+  - `secular.py`: secular J2 rates, frozen eccentricity, sun-synchronous inclination, plane angle, T_syn, T_ph, rate matching
   - `propagate.py`: numerical propagators: Cartesian J2/J3 (DOP853) and modified equinoctial elements (0/180 deg)
   - `atmosphere.py`: NRLMSISE-00 density (pymsis 0.13.0) and orbit-averaged density tables
   - `drag.py`: drag decay, lifetime, make-up dv, differential drag
   - `geometry.py`: line of sight (100 km grazing, 6,000 km range) and gap detection
   - `montecarlo.py`: injection-error sampling and mean-element propagation of many orbits
-  - `coverage.py`: Walker constellations and coverage of customer orbits
+  - `coverage.py`: Walker constellations, reference constellations and coverage of customer orbits
   - `plotting.py`: shared figure style
 - `check_*.py`: tests of one module (verification tests V1-V7)
 - `run_*.py`: scripts that produce the report's tables and figures
@@ -34,7 +34,7 @@ pip install -r requirements.txt
 
 ## Running order
 
-Each script reads only what earlier scripts saved in `outputs/`. Times are for a laptop.
+Each script reads only what earlier scripts saved in `outputs/`. Times are approximate, for a laptop.
 
 | Step | Script | Produces | Time |
 |---|---|---|---|
@@ -48,12 +48,13 @@ Each script reads only what earlier scripts saved in `outputs/`. Times are for a
 | 9 | `check_09_line_of_sight.py`, `run_09_verification_table.py`, `run_09_pairwise_visibility.py`, `run_09_figure4.py` | V7, T5_0, T5_7, T5_8, Figure 4 | ~1 min |
 | 10 | `run_10_injection_mc.py`, `run_10_figure3.py` | T5_6, Figure 3 | seconds |
 | 11 | `run_11_size_constellations.py` | RC-1 = 21/3/1, RC-2 = 27/3/1 | a few min |
-
-Steps 12-16 (15-year constellation coverage, mitigation and dv budget, tolerances, numerical checks,
-classification) are in progress.
+| 12 | `run_12_constellation_coverage.py`, `run_12_figure5.py` | T5_12, Figure 5 | 20-40 min (resumes if interrupted) |
+| 13 | `run_13_rate_matching_dv.py`, `run_13_figure6.py` | T5_9-T5_11, Figure 6 | seconds |
+| 14 | `run_14a_control_tolerance.py`, `run_14b_differential_drag_coverage.py`, `run_14c_phase_box.py` | T5_14, T5_16, T5_18 | ~30-45 min in total |
+| 15 | `run_15_numerical_checks.py` | T5_13, T5_15 | ~10 min, ~0.4 GB memory |
+| 16 | `run_16_classification.py` | T5_17 | instant |
 
 ## Status
 
-All tables and figures produced so far match the values in Section 5. Classification is provisional
-pending the project dv budget (OI-3).
-
+All tables (T5_0-T5_18) and Figures 1-6 reproduce the values in Section 5. The stability classification
+is provisional pending the project dv budget (OI-3).
